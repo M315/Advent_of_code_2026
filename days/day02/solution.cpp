@@ -5,17 +5,30 @@
 using namespace std;
 using namespace aoc;
 
-i64 part1(const string& input) {
-    auto ls = lines(input);
-    i64 ans = 0;
-    (void)ls;
-    return ans;
+const string WAYPOINTS = "roygbv";
+
+i64 part1(const string& program) {
+    i64 pos = 0;
+    for (auto c: program) { while (WAYPOINTS[++pos % WAYPOINTS.size()] != c); }
+    return pos;
 }
 
-i64 part2(const string& input) {
-    auto ls = lines(input);
-    i64 ans = 0;
-    (void)ls;
+i64 part2(const string& program) {
+    std::unordered_set<char> unique;
+    for (auto c: program) { unique.insert(c); }
+    unique.erase('r');
+    i64 ans = (program.size() - unique.size()) * 6;
+    int i = WAYPOINTS.size();
+    while (unique.size() > 0) {
+        for (int j = i; j >= 0; --j) {
+            if (unique.contains(WAYPOINTS[j % WAYPOINTS.size()])) {
+                ans += j + WAYPOINTS.size() - i;
+                i = j % WAYPOINTS.size() + WAYPOINTS.size();
+                break;
+            }
+        }
+        unique.erase(WAYPOINTS[i % WAYPOINTS.size()]);
+    }
     return ans;
 }
 
