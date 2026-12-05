@@ -1,0 +1,5 @@
+build/
+.cache/
+compile_commands.json
+# Advent of Code asks that puzzle inputs are not shared publicly.
+days/*/input.txt
