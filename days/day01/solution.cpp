@@ -5,18 +5,26 @@
 using namespace std;
 using namespace aoc;
 
+inline int parse_int_unchecked(std::string_view sv) {
+    int v;
+    std::from_chars(sv.data(), sv.data() + sv.size(), v);
+    return v;
+}
+
 i64 part1(const string& input) {
-    auto ls = lines(input);
-    i64 ans = 0;
-    (void)ls;
-    return ans;
+    unordered_map<int, int> counts;
+    for (auto l: split(input, "\n")) { counts[parse_int_unchecked(l)]++; }
+    auto v = counts | std::ranges::to<std::vector<std::pair<int, int>>>();
+    std::ranges::sort(v, std::greater{}, &std::pair<int, int>::second);
+    return std::ranges::fold_left(v | std::views::take(3), 1, [](auto a, auto b) { return a * b.first; });
 }
 
 i64 part2(const string& input) {
-    auto ls = lines(input);
-    i64 ans = 0;
-    (void)ls;
-    return ans;
+    unordered_map<int, int> counts;
+    for (auto l: split(input, "\n")) { counts[parse_int_unchecked(l)]++; }
+    auto v = counts | std::ranges::to<std::vector<std::pair<int, int>>>();
+    std::ranges::sort(v, std::less{}, &std::pair<int, int>::second);
+    return std::ranges::fold_left(v | std::views::take(3), 1, [](auto a, auto b) { return a * b.first; });
 }
 
 int main(int argc, char** argv) {
